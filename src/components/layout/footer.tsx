@@ -5,7 +5,7 @@ export function Footer() {
     <footer className="relative py-12 px-6 bg-[#11131B] border-t border-white/5 overflow-hidden">
       <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
         <div className="text-center md:text-left">
-          <p className="text-white font-bold text-lg tracking-wider mb-2" style={{ fontFamily: "Syne, sans-serif" }}>ZERU</p>
+          <p className="text-white font-bold text-lg tracking-wider mb-2" style={{ fontFamily: "Syne, sans-serif" }}>WAI YAN KO KO</p>
           <p className="text-white/40 text-sm italic">Building digital things that matter.</p>
         </div>
 

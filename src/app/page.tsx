@@ -1,535 +1,476 @@
-"use client";
-
-import { Badge } from "../components/lightswind/badge";
-import { CountUp } from "../components/lightswind/count-up";
-import { Footer } from "../components/layout";
-import SparkleNavbar from "../components/lightswind/sparkle-navbar";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowUpRight, Download, Mail } from "lucide-react";
+import { buttonVariants } from "@/components/lightswind/button";
+import ChalkboardMathsField from "@/components/ui/chalkflow-geometry";
+import GlyphIris from "@/components/ui/glyph-iris";
+import { cn } from "@/lib/utils";
 import {
-  Collapsible,
-  CollapsibleTrigger,
-  CollapsibleContent,
-} from "../components/lightswind/collapsible";
-import {
+  ABOUT_ME,
+  EXPERIENCE,
+  HERO_CONTENT,
   PROJECTS,
   SKILLS,
-  TOOLS,
+  SOCIAL_LINKS,
   STATS,
-  HERO_CONTENT,
-  NAV_LINKS,
-  ABOUT_ME,
   TIMELINE,
-  OFFERS,
-  FAQS,
   getProjectPath,
-} from "../data";
-import { GridBackground } from "../components/lightswind/grid-dot-backgrounds";
-import { motion } from "framer-motion";
-import GlowingCards, {
-  GlowingCard,
-} from "../components/lightswind/glowing-cards";
-import ParticlesBackground from "../components/lightswind/particles-background";
-import { ThreeDImageCarousel } from "../components/lightswind/3d-image-carousel";
-import { BentoGrid } from "../components/lightswind/bento-grid";
-import TextScrollMarquee from "../components/lightswind/text-scroll-marquee";
-import { ScrollTimeline } from "../components/lightswind/scroll-timeline";
-import { ShineButton } from "../components/lightswind/shine-button";
-import FallBeamBackground from "../components/lightswind/fall-beam-background";
-import { SparkleParticles } from "../components/lightswind/sparkle-particles";
-import InteractiveGradient from "../components/lightswind/interactive-gradient-card";
-import { MagneticButton } from "../components/lightswind/magnetic-button";
-import { BorderBeam } from "../components/lightswind/border-beam";
-import { Meteors } from "../components/lightswind/meteors";
-import { AuroraTextEffect } from "../components/lightswind/aurora-text-effect";
-import { TrialButton } from "../components/lightswind/trial-button";
-import {
-  Code,
-  Server,
-  Database,
-  Layers,
-  Terminal,
-  Smartphone,
-  Bot,
-  Palette,
-  Layout,
-  Mail,
-  Plus,
-  Zap,
-} from "lucide-react";
+} from "@/data";
+import { CONTACT_EMAIL, RESUME_URL } from "@/lib/site";
 
-const ICON_MAP: Record<string, React.ElementType> = {
-  Layout,
-  Palette,
-  Smartphone,
-  Server,
-  Code,
-  Bot,
-  Database,
-  Layers,
-  Terminal,
-};
-
-import { useRouter } from "next/navigation";
-
-const FadeUp = ({
-  children,
-  delay = 0,
-  className = "",
+function SectionLabel({
+  index,
+  title,
+  description,
 }: {
-  children: React.ReactNode;
-  delay?: number;
-  className?: string;
-}) => (
-  <motion.div
-    initial={{ opacity: 0, y: 30 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    transition={{ duration: 0.8, delay, ease: "easeOut" }}
-    viewport={{ once: true, margin: "-100px" }}
-    className={className}
-  >
-    {children}
-  </motion.div>
-);
+  index: string;
+  title: string;
+  description?: string;
+}) {
+  return (
+    <div className="grid gap-4 border-b border-line pb-8 ">
+      <p className="font-mono text-xs uppercase tracking-[0.2em] text-slate-500">
+        {index}
+      </p>
+      <div>
+        <h2 className="text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
+          {title}
+        </h2>
+        {description && (
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-500 sm:text-[15px]">
+            {description}
+          </p>
+        )}
+      </div>
+    </div>
+  );
+}
 
 export default function HomePage() {
-  const router = useRouter();
+  const clientProjects = PROJECTS.filter((project) => project.client);
+  const experienceProjects = PROJECTS.filter((project) => !project.client);
+  const projectGroups = [
+    {
+      label: "Client work",
+      projects: clientProjects,
+      offset: 0,
+    },
+    {
+      label: "Experience & personal",
+      projects: experienceProjects,
+      offset: clientProjects.length,
+    },
+  ];
 
   return (
-    <div
-      className="dark min-h-screen text-white font-sans selection:bg-[#173eff]/40"
-      style={{ background: "#11131B" }}
-    >
-      {/* ━━━ NAVBAR ━━━ */}
-      <SparkleNavbar
-        items={NAV_LINKS.map((link) => link.label)}
-        onSelect={(index) => router.push(NAV_LINKS[index].href)}
-        color="#173eff"
-      />
+    <>
+      {/* Hero */}
+      <section id="home" className="border-b border-line">
+        <div className="mx-auto w-full max-w-4xl px-6 py-20 text-center sm:py-20">
+          <p className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-3 py-1 text-xs font-medium text-slate-600">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+            {HERO_CONTENT.badge}
+          </p>
 
-      {/* ━━━ HERO ━━━ */}
-      <section
-        id="about"
-        className="relative w-full min-h-screen flex items-center overflow-hidden"
-      >
-        <FallBeamBackground beamColorClass="blue-400" className="opacity-20" />
-        <GridBackground
-          gridSize={30}
-          darkGridColor="rgba(255,255,255,0.03)"
-          className="absolute inset-0 h-full"
-        />
+          <h1 className="mt-7 text-4xl font-semibold tracking-tight text-slate-900 sm:text-6xl">
+            {HERO_CONTENT.name}
+          </h1>
+          <p className="mt-3 font-mono text-xs uppercase tracking-[0.22em] text-brand sm:text-sm">
+            {HERO_CONTENT.title}
+          </p>
 
-        <div className="relative z-10 max-w-6xl mx-auto px-6 pt-28 pb-16 grid md:grid-cols-2 gap-12 items-center">
-          <div>
-            <Badge className="fade-up delay-1" variant="secondary">
-              <span className="w-2.5 h-2.5 bg-green-400 mr-2 rounded-full animate-pulse" />
-              {HERO_CONTENT.badge}
-            </Badge>
-            <h1 className="text-5xl mx-auto text-center md:text-left md:text-6xl lg:text-7xl font-extrabold leading-tight mt-5 fade-up delay-2">
-              <span className="block">{HERO_CONTENT.title}</span>
-              <span className="block mt-2 hero-name-text">{HERO_CONTENT.name}</span>
-            </h1>
-            <p className="mt-6 mx-auto md:mx-0 text-white/55 text-lg leading-relaxed fade-up delay-3 max-w-md px-2">
-              {HERO_CONTENT.bio}
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3 fade-up delay-4 justify-center md:justify-start">
-              <MagneticButton
-                onClick={() => router.push("/projects")}
-                variant="primary"
-                className="bg-[#173eff] hover:bg-[#3758f9]"
-              >
-                View Projects
-              </MagneticButton>
-              <MagneticButton
-                onClick={() => window.open("/resume", "_blank")}
-                variant="outline"
-                className="border-white/10 hover:bg-white/5"
-              >
-                Download CV
-              </MagneticButton>
+          <p className="mx-auto mt-4 max-w-2xl text-balance text-lg font-medium tracking-tight text-slate-900 sm:text-[22px]">
+            {HERO_CONTENT.tagline}
+          </p>
+
+          <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
+            {HERO_CONTENT.bio}
+          </p>
+
+          <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
+            <Link
+              href="#work"
+              className={cn(
+                buttonVariants({ size: "lg" }),
+                "rounded-md bg-slate-900 px-5 text-white hover:bg-slate-800",
+              )}
+            >
+              View selected work
+              <ArrowUpRight className="h-4 w-4" />
+            </Link>
+            <a
+              href={`mailto:${CONTACT_EMAIL}`}
+              className={cn(
+                buttonVariants({ variant: "outline", size: "lg" }),
+                "rounded-md border-line bg-white px-5 text-slate-700 hover:bg-surface",
+              )}
+            >
+              <Mail className="h-4 w-4" />
+              Get in touch
+            </a>
+            <a
+              href={RESUME_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 px-2 py-3 text-sm font-medium text-slate-600 hover:text-slate-900"
+            >
+              <Download className="h-4 w-4" />
+              Download CV
+            </a>
+          </div>
+        </div>
+
+        <div className="border-t border-line bg-surface">
+          <dl className="mx-auto grid w-full max-w-5xl grid-cols-3 divide-x divide-line px-6">
+            {STATS.map((stat) => (
+              <div key={stat.label} className="px-2 py-6 text-center sm:py-7">
+                <dd className="text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
+                  {stat.value}
+                  {stat.suffix}
+                </dd>
+                <dt className="mt-1 text-xs text-slate-500">{stat.label}</dt>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      {/* Selected work */}
+      <section id="work" className="border-b border-line">
+        <div className="mx-auto w-full max-w-5xl px-6 py-16 sm:py-20">
+          <SectionLabel
+            index="01 — Work"
+            title="Selected work"
+            description="Client platforms followed by personal and team builds — logistics, e-commerce, SaaS, streaming, and internal tooling. Each row links to the full case study."
+          />
+
+          {projectGroups.map((group, groupIndex) => (
+            <div
+              key={group.label}
+              className={groupIndex === 0 ? "mt-10" : "mt-12"}
+            >
+              <div className="flex items-baseline justify-between border-b border-slate-900 pb-2">
+                <h3 className="font-mono text-xs font-medium uppercase tracking-[0.14em] text-slate-900">
+                  {group.label}
+                </h3>
+                <span className="font-mono text-xs text-slate-500">
+                  {String(group.projects.length).padStart(2, "0")}
+                </span>
+              </div>
+
+              <ol>
+                {group.projects.map((project, index) => (
+                  <li key={project.id} className="border-b border-line">
+                    <Link
+                      href={getProjectPath(project.id)}
+                      className="group grid grid-cols-[2rem_1fr_auto] items-start gap-4 py-6 sm:grid-cols-[2.5rem_1fr_auto] sm:gap-6"
+                    >
+                      <span className="pt-0.5 font-mono text-xs text-slate-500">
+                        {String(group.offset + index + 1).padStart(2, "0")}
+                      </span>
+
+                      <div className="min-w-0">
+                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                          <h3 className="text-base font-semibold tracking-tight text-slate-900 group-hover:text-brand sm:text-xl">
+                            {project.title}
+                          </h3>
+                          {project.client && (
+                            <span className="rounded border border-brand/20 bg-brand-soft px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-brand">
+                              Client
+                            </span>
+                          )}
+                        </div>
+
+                        <p className="mt-1.5 font-mono text-xs uppercase tracking-[0.06em]">
+                          <span className="font-medium text-slate-700">
+                            {project.role}
+                          </span>
+                          {project.period && (
+                            <span className="text-slate-500">
+                              {" · "}
+                              {project.period}
+                            </span>
+                          )}
+                        </p>
+
+                        <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-slate-500 sm:text-[15px]">
+                          {project.description}
+                        </p>
+
+                        {project.outcome && (
+                          <p className="mt-2 border-l-2 border-brand/25 pl-3 text-sm leading-relaxed text-slate-600 sm:text-[15px]">
+                            {project.outcome}
+                          </p>
+                        )}
+
+                        <div className="mt-3 flex flex-wrap gap-1.5">
+                          {project.tags.slice(0, 3).map((tag) => (
+                            <span
+                              key={tag}
+                              className="rounded border border-line bg-surface px-1.5 py-0.5 text-xs font-medium text-slate-600"
+                            >
+                              {tag}
+                            </span>
+                          ))}
+                          {project.tags.length > 3 && (
+                            <span className="px-1 py-0.5 text-xs text-slate-500">
+                              +{project.tags.length - 3}
+                            </span>
+                          )}
+                        </div>
+                      </div>
+
+                      <span className="mt-0.5 shrink-0 text-slate-300 group-hover:text-brand">
+                        <ArrowUpRight
+                          aria-hidden="true"
+                          className="h-4 w-4 sm:h-5 sm:w-5"
+                        />
+                        <span className="sr-only">Read the case study</span>
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ol>
             </div>
+          ))}
+        </div>
+      </section>
 
-            {/* Stats row */}
-            <div className="mt-12 flex gap-10 fade-up delay-4 justify-center md:justify-start">
-              {STATS.map(({ value, suffix, label }) => (
-                <div key={label}>
-                  <div
-                    className="text-3xl font-bold text-white"
-                    style={{ fontFamily: "Syne, sans-serif" }}
-                  >
-                    <CountUp
-                      value={value}
-                      suffix={suffix}
-                      duration={2}
-                      className="inline"
-                    />
+      {/* Experience */}
+      <section id="experience" className="border-b border-line">
+        <div className="mx-auto w-full max-w-5xl px-6 py-16 sm:py-20">
+          <SectionLabel
+            index="02 — Experience"
+            title="Where I've worked"
+            description="Client delivery across e-commerce, logistics, and internet services, plus a team-based product build."
+          />
+
+          <div className="mt-4">
+            {EXPERIENCE.map((job) => (
+              <div
+                key={`${job.role}-${job.company}`}
+                className="grid gap-3 border-b border-line py-8 sm:grid-cols-[13rem_1fr] sm:gap-8"
+              >
+                <div>
+                  <p className="font-mono text-xs text-slate-500">
+                    {job.period}
+                  </p>
+                  <p className="mt-2 text-sm font-medium text-slate-900">
+                    {job.company}
+                  </p>
+                  <p className="mt-0.5 text-xs text-slate-500">
+                    {job.location}
+                  </p>
+                </div>
+
+                <div>
+                  <h3 className="text-lg font-semibold tracking-tight text-slate-900">
+                    {job.role}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-500">
+                    {job.summary}
+                  </p>
+                  <ul className="mt-4 space-y-2">
+                    {job.highlights.map((highlight) => (
+                      <li
+                        key={highlight}
+                        className="flex gap-3 text-sm leading-relaxed text-slate-600"
+                      >
+                        <span className="mt-[0.55rem] h-1 w-1 shrink-0 rounded-full bg-slate-400" />
+                        <span>{highlight}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-12">
+            <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-slate-500">
+              Education &amp; certifications
+            </h3>
+            <div className="mt-5 grid gap-x-10 gap-y-5 sm:grid-cols-2">
+              {TIMELINE.map((item, index) => (
+                <div
+                  key={`${item.title}-${index}`}
+                  className="flex items-baseline justify-between gap-4 border-b border-line pb-3"
+                >
+                  <div>
+                    <p className="text-sm font-medium text-slate-900">
+                      {item.title}
+                    </p>
+                    <p className="mt-0.5 text-xs text-slate-500">
+                      {item.institution}
+                    </p>
                   </div>
-                  <p className="text-sm text-white/40 mt-0.5">{label}</p>
+                  <span className="shrink-0 font-mono text-xs text-slate-500">
+                    {item.date}
+                  </span>
                 </div>
               ))}
             </div>
           </div>
+        </div>
+      </section>
 
-          {/* Avatar / visual */}
-          <div className="flex justify-center md:justify-end fade-up delay-2">
-            <div className="relative">
-              <div
-                className="w-80 h-80 md:w-128 md:h-128 rounded-3xl overflow-hidden"
-                style={{
-                  border: "1.5px solid rgba(255,255,255,0.1)",
-                  boxShadow: "0 0 60px rgba(23,62,255,0.15)",
-                }}
+      {/* Skills */}
+      <section id="skills" className="border-b border-line bg-surface">
+        <div className="mx-auto w-full max-w-5xl px-6 py-16 sm:py-20">
+          <SectionLabel
+            index="03 — Skills"
+            title="Tools of the trade"
+            description="A pragmatic full-stack toolkit, chosen for building and running production systems."
+          />
+
+          <div className="mt-10 grid gap-10 sm:grid-cols-3 sm:gap-8">
+            {SKILLS.map((category) => (
+              <div key={category.category} className="border-t border-slate-900 pt-4">
+                <h3 className="font-mono text-xs uppercase tracking-[0.14em] text-slate-500">
+                  {category.category}
+                </h3>
+                <ul className="mt-4 space-y-2.5">
+                  {category.items.map((skill) => (
+                    <li
+                      key={skill.name}
+                      className="text-sm leading-relaxed text-slate-700"
+                    >
+                      {skill.name}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* About */}
+      <section id="about" className="relative overflow-hidden border-b border-line">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-[0.12]"
+        >
+          <ChalkboardMathsField
+            background="rgba(255, 255, 255, 0)"
+            ink="#0f172a4a"
+            stroke={2.5}
+            scale={145}
+            speed={15}
+            rewrites={12}
+            hover={0}
+            advanced={{
+              flashColor: "#1d4ed8",
+              inkOpacity: 100,
+              grain: 0,
+              vignette: 0,
+            }}
+            style={{ minWidth: 0, minHeight: 0 }}
+          />
+        </div>
+        <div className="relative z-10 mx-auto w-full max-w-5xl px-6 py-16 sm:py-20">
+          <SectionLabel index="04 — About" title="A developer who ships." />
+
+          <div className="mt-10 grid gap-10 sm:grid-cols-[16rem_1fr] sm:gap-12">
+            <div className="relative aspect-[4/5] w-full max-w-[16rem] overflow-hidden rounded-md border border-line bg-slate-100">
+              <Image
+                src={HERO_CONTENT.aboutImage}
+                alt="Wai Yan Ko Ko"
+                fill
+                sizes="256px"
+                className="object-cover object-center"
+              />
+            </div>
+
+            <div>
+              <p className="text-base leading-relaxed text-600">
+                {ABOUT_ME}
+              </p>
+
+              <dl className="mt-8 grid gap-6 border-t border-line pt-6 sm:grid-cols-3">
+                <div>
+                  <dt className="text-xs uppercase tracking-[0.14em] text-slate-500">
+                    Based in
+                  </dt>
+                  <dd className="mt-1 text-sm font-medium text-slate-900">
+                    Mandalay, Myanmar
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-xs uppercase tracking-[0.14em] text-slate-500">
+                    Focus
+                  </dt>
+                  <dd className="mt-1 text-sm font-medium text-slate-900">
+                    Full-stack Software
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-xs uppercase tracking-[0.14em] text-slate-500">
+                    Availability
+                  </dt>
+                  <dd className="mt-1 text-sm font-medium text-slate-900">
+                    Remote &amp; freelance
+                  </dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Contact */}
+      <section id="contact" className="bg-surface">
+        <div className="mx-auto w-full max-w-5xl px-6 py-16 sm:py-20">
+          <SectionLabel
+            index="05 — Contact"
+            title="Let's work together."
+            description="Available for freelance projects and open to full-time remote roles. If you have a product to build or a team to join, I'd like to hear from you."
+          />
+
+          <div className="mt-10 grid gap-10 sm:grid-cols-[1fr_auto] sm:items-center">
+            <div>
+              <a
+                href={`mailto:${CONTACT_EMAIL}`}
+                className="inline-flex items-center gap-2 text-xl font-semibold tracking-tight text-slate-900 hover:text-brand sm:text-2xl"
               >
-                <img
-                  src={HERO_CONTENT.heroImage}
-                  alt="Profile photo"
-                  className="w-full h-full object-cover object-center"
-                  onError={(e) => {
-                    // Fallback if image not found
-                    const target = e.currentTarget;
-                    target.style.display = "none";
-                    const parent = target.parentElement!;
-                    parent.style.background =
-                      "linear-gradient(135deg, rgba(23,62,255,0.1), rgba(55,88,249,0.2))";
-                    parent.innerHTML = `<div class="w-full h-full flex items-center justify-center"><span class="text-8xl select-none">👨‍💻</span></div>`;
+                {CONTACT_EMAIL}
+                <ArrowUpRight className="h-5 w-5" />
+              </a>
+              <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+                {SOCIAL_LINKS.map((link) => (
+                  <a
+                    key={link.label}
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-slate-600 hover:text-slate-900"
+                  >
+                    {link.label}
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
+                ))}
+              </div>
+            </div>
+
+            <div className="w-full max-w-[16rem] sm:w-56 md:w-64">
+              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-lg border border-line bg-[#080c17] shadow-sm">
+                <GlyphIris
+                  background="#080c17"
+                  colors={{
+                    petal: "#1d4ed8",
+                    highlight: "#dbeafe",
+                    rim: "#60a5fa",
+                    stem: "#7cc7a2",
                   }}
+                  readouts={{ show: true, tags: 1, every: 3.5 }}
+                  entrance={{ animate: false, pushIn: true }}
+                  pointer={{ tap: false }}
                 />
               </div>
             </div>
           </div>
         </div>
       </section>
-
-      {/* ━━━ FEATURED PROJECTS ━━━ */}
-      <section className="relative py-24 bg-[#13161f]">
-        <div className="max-w-7xl mx-auto px-6">
-          <FadeUp className="mb-12 text-center">
-            <Badge variant="secondary" className="mx-auto block w-fit">
-              Portfolio
-            </Badge>
-            <h2
-              className="text-4xl md:text-5xl font-bold mt-4 text-center"
-              style={{ fontFamily: "Syne, sans-serif" }}
-            >
-              Selected <span className="gradient-text">Work</span>
-            </h2>
-          </FadeUp>
-          <div className="w-full h-[600px] mt-12 overflow-x-hidden ">
-            <ThreeDImageCarousel
-              slides={PROJECTS.map((p) => ({
-                id: p.id,
-                src: p.imageUrl,
-                href: getProjectPath(p.id),
-                title: p.title,
-                description: p.description,
-                tags: p.tags,
-              }))}
-              itemCount={3}
-              className="h-full w-full"
-              autoplay={true}
-              delay={4}
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* ━━━ SKILLS ━━━ */}
-      <section className="relative py-24 bg-[#11131B] overflow-hidden">
-        {/* Sparkle particle background */}
-        <SparkleParticles
-          className="absolute inset-0 w-full h-full"
-          particleColor="#173eff"
-          backgroundColor="transparent"
-          baseDensity={120}
-          maxParticleSize={2}
-          maxOpacity={0.5}
-          maxSpeed={0.4}
-          opacityAnimationSpeed={1.5}
-          enableHoverGrab={false}
-          clickEffect={false}
-          zIndexLevel={0}
-        />
-        <div className="max-w-6xl mx-auto px-6">
-          <FadeUp className="mb-12 text-center">
-            <Badge variant="secondary" className="mx-auto block w-fit">
-              Expertise
-            </Badge>
-            <h2
-              className="text-4xl md:text-5xl font-bold mt-4 text-center"
-              style={{ fontFamily: "Syne, sans-serif" }}
-            >
-              My <span className="gradient-text">Skills</span>
-            </h2>
-          </FadeUp>
-          <FadeUp delay={0.2}>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative z-10">
-              {SKILLS.map((category) => (
-                <div key={category.category} className="flex flex-col gap-6">
-                  <h3 className="text-xl font-bold text-white/90 pl-4 mb-2 flex items-center gap-2.5">
-                    <span className="w-1.5 h-5 bg-[#173eff] rounded-full inline-block" />
-                    {category.category}
-                  </h3>
-                  <div className="flex flex-col gap-4">
-                    {category.items.map((skill) => {
-                      const Icon = (skill.icon && ICON_MAP[skill.icon]) || Code;
-                      return (
-                        <InteractiveGradient
-                          key={skill.name}
-                          color="#173eff"
-                          glowColor="rgba(23,62,255,0.25)"
-                          backgroundColor="#0d0f19"
-                          borderRadius="1rem"
-                          width="100%"
-                          followMouse={true}
-                          hoverOnly={true}
-                          intensity={0}
-                          className="p-4 px-5 text-left flex items-center justify-start w-full border border-white/5 hover:border-[#173eff]/40 transition-all duration-300 group"
-                        >
-                          <div className="flex items-center gap-3.5 w-full">
-                            <div className="p-2.5 bg-[#173eff]/15 rounded-xl text-[#173eff] shrink-0 group-hover:scale-105 group-hover:bg-[#173eff]/25 transition-all">
-                              <Icon size={20} />
-                            </div>
-                            <span className="font-bold text-white text-base md:text-lg leading-tight text-left">
-                              {skill.name}
-                            </span>
-                          </div>
-                        </InteractiveGradient>
-                      );
-                    })}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </FadeUp>
-        </div>
-      </section>
-
-      {/* ━━━ TOOLS MARQUEE ━━━ */}
-      <section className="relative py-20 bg-[#13161f] overflow-hidden border-y border-white/5">
-        <TextScrollMarquee
-          baseVelocity={0.5}
-          className="text-[#173eff] font-extrabold uppercase tracking-widest text-4xl md:text-6xl mx-4 opacity-80"
-        >
-          {TOOLS.join(" • ") + " • "}
-        </TextScrollMarquee>
-        <div className="mt-8">
-          <TextScrollMarquee
-            baseVelocity={-0.4}
-            className="text-white font-extrabold uppercase tracking-widest text-4xl md:text-6xl mx-4 opacity-20"
-          >
-            {TOOLS.slice().reverse().join(" • ") + " • "}
-          </TextScrollMarquee>
-        </div>
-      </section>
-
-      {/* ━━━ ABOUT ME ━━━ */}
-      <section className="relative py-24 bg-[#11131B]">
-        <div className="max-w-6xl mx-auto px-6">
-          <FadeUp className="mb-16 text-center">
-            {/* <Badge variant="secondary" className="mx-auto block w-fit">
-              Who I Am
-            </Badge> */}
-            <h2
-              className="text-4xl md:text-5xl font-bold mt-4 text-center"
-              style={{ fontFamily: "Syne, sans-serif" }}
-            >
-              About <span className="gradient-text">Me</span>
-            </h2>
-          </FadeUp>
-
-          <div className="grid md:grid-cols-2 gap-10 md:gap-14 items-center max-w-5xl mx-auto">
-            {/* FIRST COLUMN: PHOTO */}
-            <div className="flex justify-center md:justify-end">
-              <FadeUp
-                delay={0.1}
-                className="relative w-72 h-80 md:w-88 md:h-[460px] rounded-3xl overflow-hidden group border border-white/10 shadow-[0_0_50px_rgba(23,62,255,0.15)]"
-              >
-                <div className="absolute inset-0 bg-gradient-to-tr from-[#173eff]/40 to-transparent z-10 opacity-60 group-hover:opacity-20 transition-opacity duration-500" />
-                <img
-                  src={HERO_CONTENT.aboutImage}
-                  alt="About me photo"
-                  className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 scale-105 group-hover:scale-100"
-                />
-              </FadeUp>
-            </div>
-
-            {/* SECOND COLUMN: DESCRIPTION */}
-            <FadeUp
-              delay={0.2}
-              className="flex flex-col items-center md:items-start text-center md:text-left justify-center"
-            >
-              <p className="text-base md:text-lg text-white/80 leading-relaxed font-normal text-left">
-                {ABOUT_ME}
-              </p>
-
-              {/* <div className="mt-6 flex flex-wrap gap-2.5 justify-center md:justify-start">
-                <span className="text-xs px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-white/70">
-                  📍 Mandalay, Amarapura
-                </span>
-                <span className="text-xs px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-white/70">
-                  💼 Open to Remote
-                </span>
-                <span className="text-xs px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-white/70">
-                  ⚡ 3+ Years Experience
-                </span>
-              </div> */}
-            </FadeUp>
-          </div>
-        </div>
-      </section>
-
-      {/* ━━━ JOURNEY (TIMELINE) ━━━ */}
-      <section className="relative py-24 bg-black border-t border-white/5 overflow-hidden">
-        <FallBeamBackground beamColorClass="blue-400" className="opacity-40" />
-        <div className="relative z-10 max-w-4xl mx-auto px-6">
-          <ScrollTimeline
-            title="My Journey"
-            subtitle="Education, Certifications & Awards"
-            darkMode={true}
-            cardVariant="outlined"
-            animationOrder="simultaneous"
-            parallaxIntensity={0}
-            lineColor="bg-[#173eff]/30"
-            activeColor="bg-[#173eff]"
-            progressIndicator={true}
-            events={TIMELINE.map((item) => ({
-              year: item.date,
-              title: item.title,
-              subtitle: `${item.type} • ${item.institution}`,
-              description: item.description || "",
-            }))}
-          />
-        </div>
-      </section>
-
-      {/* ━━━ OFFERS ━━━ */}
-      <section className="relative py-24 bg-[#13161f] border-t border-white/5">
-        <div className="max-w-7xl mx-auto px-6">
-          <FadeUp className="mb-16 text-center">
-            <h3
-              className="text-4xl md:text-5xl font-bold"
-              style={{ fontFamily: "Syne, sans-serif" }}
-            >
-              What I <span className="gradient-text">Offer</span>
-            </h3>
-          </FadeUp>
-          <GlowingCards gap="2rem" glowOpacity={1.5} glowRadius={35}>
-            {OFFERS.map((offer, i) => (
-              <GlowingCard
-                key={i}
-                glowColor="#173eff"
-                className="bg-[#11131b] border-white/5 shadow-xl hover:shadow-[0_0_30px_rgba(23,62,255,0.2)]"
-              >
-                <div className="p-4 flex flex-col gap-4 h-full">
-                  <div className="p-4 bg-[#173eff]/10 rounded-2xl text-[#173eff] w-fit shadow-[0_0_20px_rgba(23,62,255,0.15)]">
-                    {
-                      [<Code key="c" />, <Layers key="l" />, <Zap key="z" />][
-                      i % 3
-                      ]
-                    }
-                  </div>
-                  <div>
-                    <h4 className="text-2xl font-bold text-white mb-3">
-                      {offer.title}
-                    </h4>
-                    <p className="text-white/60 text-lg leading-relaxed">
-                      {offer.description}
-                    </p>
-                  </div>
-                </div>
-              </GlowingCard>
-            ))}
-          </GlowingCards>
-        </div>
-      </section>
-
-      {/* ━━━ QUESTIONS ANSWERED ━━━ */}
-      <section className="relative py-24 bg-black border-t border-white/5 overflow-hidden">
-        <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-[1fr_1.5fr] gap-16 items-start">
-          <FadeUp className="lg:sticky lg:top-32">
-            <Badge
-              variant="secondary"
-              className="mb-6 bg-white/5 border-white/10 text-white/70"
-            >
-              FAQ
-            </Badge>
-            <h2
-              className="text-5xl md:text-6xl font-bold leading-tight text-white"
-              style={{ fontFamily: "Syne, sans-serif" }}
-            >
-              Your Questions <br />
-              <span className="text-white/40 italic font-normal">Answered</span>
-            </h2>
-            <p className="text-white/40 mt-6 text-lg max-w-sm leading-relaxed">
-              Find the answers to our most common questions here, but if you
-              still need help, feel free to contact me.
-            </p>
-          </FadeUp>
-
-          <FadeUp delay={0.2} className="w-full">
-            <div className="divide-y divide-white/10 border-y border-white/10">
-              {FAQS.map((faq, i) => (
-                <Collapsible
-                  key={i}
-                  className="group w-full transition-all duration-300"
-                >
-                  <CollapsibleTrigger className="flex w-full items-center gap-4 py-5 text-left outline-none">
-                    <span className="flex-1 text-base md:text-lg font-medium text-white/80 group-hover:text-white tracking-tight transition-colors">
-                      {faq.question}
-                    </span>
-                    <span className="flex w-6 shrink-0 items-center justify-center">
-                      <Plus className="w-4 h-4 text-white/30 group-hover:text-white/70 group-data-[state=open]:rotate-45 group-data-[state=open]:text-white transition-all duration-300" />
-                    </span>
-                  </CollapsibleTrigger>
-
-                  <CollapsibleContent>
-                    <div className="flex px-12">
-                      <p className="flex-1 min-w-0 text-white/50 text-base leading-relaxed">
-                        {faq.answer}
-                      </p>
-                      <span className="w-6 shrink-0" aria-hidden="true" />
-                    </div>
-                  </CollapsibleContent>
-                </Collapsible>
-              ),
-              )}
-            </div>
-          </FadeUp>
-        </div>
-      </section>
-
-      {/* ━━━ CONTACT CTA ━━━ */}
-      <section className="relative py-32 bg-[#11131B] text-center overflow-hidden">
-        <GridBackground
-          gridSize={40}
-          darkGridColor="rgba(23,62,255,0.05)"
-          className="absolute inset-0"
-        />
-        <div className="relative z-10 max-w-2xl mx-auto px-6">
-          <FadeUp className="text-center">
-            <h2
-              className="text-5xl md:text-7xl font-extrabold mb-6 tracking-tight"
-              style={{ fontFamily: "Syne, sans-serif" }}
-            >
-              Let's work <span className="gradient-text">together.</span>
-            </h2>
-            <p className="text-lg text-white/60 mb-10">
-              I'm currently available for freelance work and open to full-time
-              opportunities. Drop me a line and let's talk about your project!
-            </p>
-            <a href="/contact" className="inline-block">
-              <MagneticButton
-                variant="primary"
-                size="lg"
-                className="bg-[#173eff] hover:bg-[#3758f9] h-14 px-12"
-              >
-                Get in touch
-              </MagneticButton>
-            </a>
-          </FadeUp>
-        </div>
-      </section>
-
-      {/* ━━━ FOOTER ━━━ */}
-      <Footer />
-    </div>
+    </>
   );
 }

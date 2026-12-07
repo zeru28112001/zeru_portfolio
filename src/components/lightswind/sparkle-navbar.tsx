@@ -21,7 +21,7 @@ const SparkleNavbar: React.FC<SparkleNavbarProps> = ({
   onSelect,
   defaultActiveIndex = 0,
   color = "#00fffc",
-  logoText = "ZERU",
+  logoText = "WAI YAN KO KO",
 }) => {
   const [activeIndex, setActiveIndex] = useState(defaultActiveIndex);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);

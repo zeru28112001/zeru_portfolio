@@ -1,8 +1,15 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import "./portfolio.css";
-import ParticleOrbitEffect from "../components/lightswind/particle-orbit-effect";
+import { SiteHeader } from "@/components/site/site-header";
+import { SiteFooter } from "@/components/site/site-footer";
+import ScrollWake from "@/components/ui/scroll-wake";
+import {
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_TITLE,
+  SITE_URL,
+} from "@/lib/site";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -14,16 +21,13 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const BASE_URL = "https://waiyankoko.com";
-
 export const metadata: Metadata = {
-  metadataBase: new URL(BASE_URL),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Wai Yan Ko Ko | Full Stack Developer",
-    template: "%s | Wai Yan Ko Ko Portfolio",
+    default: SITE_TITLE,
+    template: `%s | ${SITE_NAME}`,
   },
-  description:
-    "Self-taught full stack developer with 2+ years of hands-on experience building web applications with React, Next.js, Node.js (NestJS/Express), and Laravel. Delivering Telegram bot automation and Ubuntu Linux server deployments.",
+  description: SITE_DESCRIPTION,
   icons: {
     icon: "/profile.jpg",
     shortcut: "/profile.jpg",
@@ -44,43 +48,29 @@ export const metadata: Metadata = {
     "Laravel",
     "PHP",
     "Node.js",
-    "Telegram Bot API",
     "Ubuntu Linux",
     "TailwindCSS",
     "UI/UX Design",
     "Wai Yan Ko Ko",
-    "Zeru",
     "Portfolio",
   ],
-  authors: [{ name: "Wai Yan Ko Ko", url: BASE_URL }],
-  creator: "Wai Yan Ko Ko",
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "Wai Yan Ko Ko | Full Stack Developer",
-    description:
-      "Self-taught full stack developer building APIs and web apps with NestJS, React, and modern tools.",
-    url: BASE_URL,
-    siteName: "Wai Yan Ko Ko Portfolio",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Wai Yan Ko Ko — Full Stack Developer Portfolio",
-      },
-    ],
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    url: SITE_URL,
+    siteName: `${SITE_NAME} Portfolio`,
     locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Wai Yan Ko Ko | Full Stack Developer",
-    description:
-      "Self-taught full stack developer building APIs and web apps with NestJS, React, and modern tools.",
-    images: ["/og-image.png"],
-    creator: "@zeru",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
   },
   robots: {
     index: true,
@@ -94,21 +84,24 @@ export const metadata: Metadata = {
   },
 };
 
-// JSON-LD Structured Data
+export const viewport: Viewport = {
+  themeColor: "#ffffff",
+  colorScheme: "light",
+};
+
 const personSchema = {
   "@context": "https://schema.org",
   "@type": "Person",
-  name: "Wai Yan Ko Ko",
-  url: BASE_URL,
-  image: `${BASE_URL}/profile.jpg`,
+  name: SITE_NAME,
+  url: SITE_URL,
+  image: `${SITE_URL}/profile.jpg`,
   sameAs: [
     "https://www.linkedin.com/in/wai-yan-ko-ko-66a739284/",
     "https://github.com/zeru28112001",
     "https://www.facebook.com/zeru.11",
   ],
   jobTitle: "Full Stack Developer",
-  description:
-    "Self-taught full stack developer with 2+ years of hands-on experience building web applications with React, Next.js, Node.js (NestJS/Express), and Laravel.",
+  description: SITE_DESCRIPTION,
   knowsAbout: [
     "NestJS",
     "Express.js",
@@ -123,21 +116,19 @@ const personSchema = {
     "PHP",
     "Laravel",
     "Socket.IO",
-    "Telegram Bot API",
     "Ubuntu Linux",
-    "Web Design",
     "UI/UX",
   ],
   alumniOf: [
     {
       "@type": "EducationalOrganization",
-      "name": "BTEC / Pearson, NCC Education",
-      "description": "Level 4 & 5 Diploma in Computing (Completed July 2026)",
+      name: "BTEC / Pearson, NCC Education",
+      description: "Level 4 & 5 Diploma in Computing (Completed July 2026)",
     },
     {
       "@type": "EducationalOrganization",
-      "name": "Mandalar University",
-      "description": "BSc Physics",
+      name: "Mandalar University",
+      description: "BSc Physics",
     },
   ],
 };
@@ -145,10 +136,10 @@ const personSchema = {
 const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  name: "Wai Yan Ko Ko Portfolio",
-  url: BASE_URL,
-  description: "Portfolio website of Wai Yan Ko Ko — Full Stack Developer.",
-  author: { "@type": "Person", name: "Wai Yan Ko Ko" },
+  name: `${SITE_NAME} Portfolio`,
+  url: SITE_URL,
+  description: SITE_DESCRIPTION,
+  author: { "@type": "Person", name: SITE_NAME },
 };
 
 export default function RootLayout({
@@ -159,13 +150,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} dark h-full antialiased`}
-      style={{ colorScheme: "dark" }}
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <head>
-        <meta name="color-scheme" content="dark" />
-        <meta name="theme-color" content="#11131B" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
@@ -175,21 +163,11 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
         />
       </head>
-      <body
-        className="min-h-full flex flex-col dark text-white"
-        style={{ backgroundColor: "#11131B" }}
-        suppressHydrationWarning
-      >
-        <ParticleOrbitEffect
-          particleCount={10}
-          radius={25}
-          particleSpeed={0.06}
-          particleSize={1.5}
-          followMouse={true}
-          autoColors={true}
-          colorRange={[200, 260]}
-        />
-        {children}
+      <body className="flex min-h-full flex-col bg-white text-slate-900">
+        <ScrollWake />
+        <SiteHeader />
+        <main className="flex-1">{children}</main>
+        <SiteFooter />
       </body>
     </html>
   );

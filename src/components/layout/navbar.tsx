@@ -28,7 +28,7 @@ export function Navbar({
           className="text-xl font-bold"
           style={{ fontFamily: "Syne, sans-serif" }}
         >
-          <span className="gradient-text">Zeru</span>
+          <span className="gradient-text">Wai Yan Ko Ko</span>
           <span className="text-white/40">.</span>
         </Link>
 
@@ -50,7 +50,7 @@ export function Navbar({
         </nav>
 
         <Button asChild className="hidden md:inline-block text-sm">
-          <a href="mailto:hello@zeru.dev">Hire Me</a>
+          <a href="mailto:zeru28112001@gmail.com">Hire Me</a>
         </Button>
 
         {/* Hamburger */}
@@ -92,7 +92,7 @@ export function Navbar({
             </Link>
           ))}
           <Button asChild className="text-sm text-center">
-            <a href="mailto:hello@zeru.dev">Hire Me</a>
+            <a href="mailto:zeru28112001@gmail.com">Hire Me</a>
           </Button>
         </div>
       )}

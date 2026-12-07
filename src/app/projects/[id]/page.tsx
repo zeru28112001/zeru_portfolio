@@ -24,8 +24,11 @@ export async function generateMetadata({
   return {
     title: project.title,
     description: project.description,
+    alternates: {
+      canonical: `/projects/${id}`,
+    },
     openGraph: {
-      title: `${project.title} | Wai Yan Ko Ko Portfolio`,
+      title: `${project.title} | Wai Yan Ko Ko`,
       description: project.description,
       images: [{ url: project.imageUrl }],
     },

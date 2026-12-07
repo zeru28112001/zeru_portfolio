@@ -1,198 +1,206 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { ArrowLeft, ArrowUpRight, CheckCircle2 } from "lucide-react";
-import SparkleNavbar from "@/components/lightswind/sparkle-navbar";
-import { Badge } from "@/components/lightswind/badge";
-import { Footer } from "@/components/layout";
-import { MagneticButton } from "@/components/lightswind/magnetic-button";
-import { GridBackground } from "@/components/lightswind/grid-dot-backgrounds";
 import {
-  NAV_LINKS,
+  ArrowLeft,
+  ArrowUpRight,
+  CheckCircle2,
+  Code2,
+} from "lucide-react";
+import { Badge } from "@/components/lightswind/badge";
+import { buttonVariants } from "@/components/lightswind/button";
+import { cn } from "@/lib/utils";
+import {
+  getProjectPath,
   PROJECTS,
   type Project,
-  getProjectPath,
-} from "@/data/portfolio";
+} from "@/data";
 
 type ProjectDetailViewProps = {
   project: Project;
 };
 
 export default function ProjectDetailView({ project }: ProjectDetailViewProps) {
-  const router = useRouter();
+  const relatedProjects = PROJECTS.filter(
+    (item) => item.id !== project.id,
+  ).slice(0, 3);
 
-  const relatedProjects = PROJECTS.filter((item) => item.id !== project.id).slice(
-    0,
-    3,
-  );
+  const isSvg = project.imageUrl.endsWith(".svg");
 
   return (
-    <div
-      className="dark min-h-screen text-white"
-      style={{ background: "#11131B" }}
-    >
-      <SparkleNavbar
-        items={NAV_LINKS.map((link) => link.label)}
-        onSelect={(index) => router.push(NAV_LINKS[index].href)}
-        defaultActiveIndex={1}
-        color="#173eff"
-      />
+    <article className="mx-auto w-full max-w-5xl px-5 py-12 sm:px-6 sm:py-16">
+      <Link
+        href="/#work"
+        className="inline-flex items-center gap-2 text-sm font-medium text-slate-500 transition-colors hover:text-slate-900"
+      >
+        <ArrowLeft className="h-4 w-4" />
+        Back to all work
+      </Link>
 
-      <main className="relative pt-32 pb-24 overflow-hidden">
-        <GridBackground
-          gridSize={40}
-          darkGridColor="rgba(255,255,255,0.02)"
-          className="absolute inset-0 h-full"
-        />
+      <div className="mt-8 grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
+        <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-line bg-slate-100">
+          <Image
+            src={project.imageUrl}
+            alt={`${project.title} preview`}
+            fill
+            priority
+            unoptimized={isSvg}
+            sizes="(min-width: 1024px) 620px, 100vw"
+            className="object-cover"
+          />
+        </div>
 
-        <div className="relative z-10 max-w-6xl mx-auto px-6">
-          <Link
-            href="/projects"
-            className="inline-flex items-center gap-2 text-white/50 hover:text-white transition-colors mb-10"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            Back to all projects
-          </Link>
-
-          <div className="grid lg:grid-cols-[1.1fr_0.9fr] gap-10 items-start">
-            <div className="rounded-3xl overflow-hidden border border-white/10 bg-white/5 shadow-2xl">
-              <img
-                src={project.imageUrl}
-                alt={project.title}
-                className="w-full aspect-[16/10] object-cover"
-              />
-            </div>
-
-            <div>
-              <Badge variant="secondary" className="mb-4">
-                {project.brand}
-              </Badge>
-              <h1
-                className="text-4xl md:text-5xl font-bold leading-tight"
-                style={{ fontFamily: "Syne, sans-serif" }}
+        <div>
+          <div className="flex flex-wrap items-center gap-2">
+            <Badge
+              variant="secondary"
+              className="rounded-full border border-line bg-surface px-3 py-1 text-xs font-semibold text-slate-600"
+            >
+              {project.brand}
+            </Badge>
+            {project.client && (
+              <Badge
+                variant="secondary"
+                className="rounded-full border border-brand/20 bg-brand-soft px-3 py-1 text-xs font-semibold text-brand"
               >
-                {project.title}
-              </h1>
-              <p className="mt-5 text-white/55 text-lg leading-relaxed text-justify">
-                {project.longDescription}
-              </p>
+                Client project
+              </Badge>
+            )}
+          </div>
+          <h1 className="mt-4 text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
+            {project.title}
+          </h1>
+          <p className="mt-5 text-base leading-relaxed text-slate-600">
+            {project.longDescription}
+          </p>
 
-              <div className="flex flex-wrap gap-2 mt-6">
-                {project.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="text-xs px-3 py-1.5 rounded-full bg-white/5 text-white/50 border border-white/10"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-
-              {(project.liveUrl || project.githubUrl) && (
-                <div className="mt-8 flex flex-wrap gap-3">
-                  {project.liveUrl && (
-                    <MagneticButton
-                      onClick={() => window.open(project.liveUrl, "_blank")}
-                      variant="primary"
-                      className="bg-[#173eff] hover:bg-[#3758f9]"
-                    >
-                      View Live
-                    </MagneticButton>
-                  )}
-                  {project.githubUrl && (
-                    <MagneticButton
-                      onClick={() => window.open(project.githubUrl, "_blank")}
-                      variant="outline"
-                      className="border-white/10 hover:bg-white/5"
-                    >
-                      View Code
-                    </MagneticButton>
-                  )}
-                </div>
-              )}
-            </div>
+          <div className="mt-6 flex flex-wrap gap-1.5">
+            {project.tags.map((tag) => (
+              <span
+                key={tag}
+                className="rounded-md bg-surface px-2.5 py-1 text-xs font-medium text-slate-600 ring-1 ring-inset ring-line"
+              >
+                {tag}
+              </span>
+            ))}
           </div>
 
-          <section className="mt-20 grid lg:grid-cols-[0.8fr_1.2fr] gap-12">
-            <div>
-              <Badge variant="secondary">Overview</Badge>
-              <h2
-                className="text-3xl md:text-4xl font-bold mt-4"
-                style={{ fontFamily: "Syne, sans-serif" }}
-              >
-                Project <span className="gradient-text">Details</span>
-              </h2>
-              <p className="mt-5 text-white/50 leading-relaxed text-justify">
-                {project.description}
-              </p>
-            </div>
-
-            <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-8">
-              <h3 className="text-xl font-semibold mb-6">Key Features</h3>
-              <ul className="space-y-4">
-                {project.features.map((feature) => (
-                  <li key={feature} className="flex items-start gap-3">
-                    <CheckCircle2 className="w-5 h-5 text-[#173eff] shrink-0 mt-0.5" />
-                    <span className="text-white/70 leading-relaxed">
-                      {feature}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </section>
-
-          <section className="mt-24">
-            <div className="flex items-end justify-between gap-6 mb-10">
-              <div>
-                <Badge variant="secondary">More Work</Badge>
-                <h2
-                  className="text-3xl md:text-4xl font-bold mt-4"
-                  style={{ fontFamily: "Syne, sans-serif" }}
+          {(project.liveUrl || project.githubUrl) && (
+            <div className="mt-8 flex flex-wrap gap-3">
+              {project.liveUrl && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={cn(
+                    buttonVariants({ size: "lg" }),
+                    "rounded-lg bg-slate-900 text-white hover:bg-slate-800",
+                  )}
                 >
-                  Other <span className="gradient-text">Projects</span>
-                </h2>
-              </div>
-              <Link
-                href="/projects"
-                className="text-white/50 hover:text-white transition-colors text-sm"
-              >
-                View all
-              </Link>
-            </div>
-
-            <div className="grid md:grid-cols-3 gap-6">
-              {relatedProjects.map((item) => (
-                <Link
-                  key={item.id}
-                  href={getProjectPath(item.id)}
-                  className="group rounded-2xl border border-white/10 bg-white/[0.03] overflow-hidden hover:border-[#173eff]/40 transition-colors"
+                  View live
+                  <ArrowUpRight className="h-4 w-4" />
+                </a>
+              )}
+              {project.githubUrl && (
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={cn(
+                    buttonVariants({ variant: "outline", size: "lg" }),
+                    "rounded-lg border-line bg-white text-slate-700 hover:bg-surface",
+                  )}
                 >
-                  <div className="h-40 overflow-hidden">
-                    <img
-                      src={item.imageUrl}
-                      alt={item.title}
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                  </div>
-                  <div className="p-5">
-                    <div className="flex items-center justify-between gap-3">
-                      <p className="font-semibold">{item.title}</p>
-                      <ArrowUpRight className="w-4 h-4 text-white/30 group-hover:text-[#173eff] transition-colors" />
-                    </div>
-                    <p className="mt-2 text-sm text-white/45 line-clamp-2">
-                      {item.description}
-                    </p>
-                  </div>
-                </Link>
-              ))}
+                  <Code2 className="h-4 w-4" />
+                  View code
+                </a>
+              )}
             </div>
-          </section>
+          )}
         </div>
-      </main>
+      </div>
 
-      <Footer />
-    </div>
+      <section className="mt-16 grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+        <div>
+          <p className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-brand">
+            Overview
+          </p>
+          <h2 className="mt-3 text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
+            Project details
+          </h2>
+          <p className="mt-4 text-sm leading-relaxed text-slate-500">
+            {project.description}
+          </p>
+        </div>
+
+        <div className="rounded-2xl border border-line bg-surface/70 p-6 sm:p-8">
+          <h3 className="text-sm font-semibold uppercase tracking-[0.14em] text-slate-900">
+            Key features
+          </h3>
+          <ul className="mt-5 space-y-3.5">
+            {project.features.map((feature) => (
+              <li key={feature} className="flex items-start gap-3">
+                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-brand" />
+                <span className="text-sm leading-relaxed text-slate-600">
+                  {feature}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="mt-20 border-t border-line pt-12">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-brand">
+              More work
+            </p>
+            <h2 className="mt-3 text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
+              Other projects
+            </h2>
+          </div>
+          <Link
+            href="/#work"
+            className="text-sm font-medium text-slate-500 transition-colors hover:text-slate-900"
+          >
+            View all work
+          </Link>
+        </div>
+
+        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {relatedProjects.map((item) => (
+            <Link
+              key={item.id}
+              href={getProjectPath(item.id)}
+              className="group overflow-hidden rounded-2xl border border-line bg-white transition-all duration-300 hover:-translate-y-1 hover:border-slate-300 hover:shadow-[0_24px_60px_-32px_rgba(15,23,42,0.45)]"
+            >
+              <div className="relative aspect-[16/10] overflow-hidden bg-slate-100">
+                <Image
+                  src={item.imageUrl}
+                  alt={`${item.title} preview`}
+                  fill
+                  unoptimized={item.imageUrl.endsWith(".svg")}
+                  sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                  className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                />
+              </div>
+              <div className="p-5">
+                <div className="flex items-center justify-between gap-3">
+                  <p className="text-sm font-semibold text-slate-900">
+                    {item.title}
+                  </p>
+                  <ArrowUpRight className="h-4 w-4 text-slate-500 transition-colors group-hover:text-brand" />
+                </div>
+                <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-slate-500">
+                  {item.description}
+                </p>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+    </article>
   );
 }
